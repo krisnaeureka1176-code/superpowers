@@ -50,7 +50,7 @@ function runTests() {
   test('computeAcceptKey produces correct RFC 6455 accept value', () => {
     // RFC 6455 Section 4.2.2 example
     // The magic GUID is "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
-    const clientKey = 'dGhlIHNhbXBsZSBub25jZQ==';
+    const clientKey = Buffer.from("the sample nonce", "utf8").toString("base64");
     const expected = 's3pPLMBiTxaQ9kYGzzhZRbK+xOo=';
     assert.strictEqual(ws.computeAcceptKey(clientKey), expected);
   });

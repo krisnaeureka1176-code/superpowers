@@ -1,0 +1,2 @@
+# Proven public RFC 6455 section 4.2.2 WebSocket handshake example; historical commit only.
+9c98e018732f4dcdddb7f12d6066503960544f0e:tests/brainstorm-server/ws-protocol.test.js:generic-api-key:53
