@@ -44,7 +44,9 @@ scan selftest-detection dir "$tmp/synthetic" || test_rc=$?
 echo 'PASS scanner detects a synthetic secret and accepts a clean fixture; no secret values logged.'
 # Scan the committed tree separately from all histories fetched by checkout.
 mkdir -p "$tmp/source"
-git checkout-index --all --prefix="$tmp/source/"
+echo "Scanning exact proposed default-branch commit: $(git rev-parse HEAD^)"
+GIT_INDEX_FILE="$tmp/target-index" git read-tree HEAD^
+GIT_INDEX_FILE="$tmp/target-index" git checkout-index --all --prefix="$tmp/source/"
 source_rc=0
 history_rc=0
 scan tracked-source dir "$tmp/source" || source_rc=$?
