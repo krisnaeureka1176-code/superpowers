@@ -19,3 +19,11 @@ repos:
         language: system
         pass_filenames: false
         files: ^evals/.*\.py$
+  - repo: local
+    hooks:
+      - id: gitleaks-staged
+        name: Gitleaks staged secret scan
+        entry: bash security/gitleaks-pre-commit.sh
+        language: system
+        pass_filenames: false
+        always_run: true
